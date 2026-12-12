@@ -37,6 +37,8 @@ Graphical frontend for the BOSSA Atmel SAM (e.g. Arduino) flash tool
 %prep
 %autosetup -p1 -n BOSSA-nrf
 sed -i -e 's,wx-config,wx-config-3.4,g' Makefile
+# Clang 21 promotes VLAs and unqualified std::move to errors under -Werror.
+sed -i -e 's/-Werror/-Wno-error/' Makefile
 
 %build
 %make_build WXVERSION=3.4 VERSION=%{version}-%{release}
