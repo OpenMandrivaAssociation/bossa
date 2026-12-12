@@ -6,10 +6,14 @@ Source0:	https://github.com/arduino/BOSSA/archive/refs/heads/nrf.tar.gz
 License:	BSD 3-clause
 Group:		System
 BuildRequires:	make
-BuildRequires:	wxqt3.2-devel
-BuildRequires:	pkgconfig(Qt5Core)
-BuildRequires:	pkgconfig(Qt5Widgets)
-BuildRequires:	pkgconfig(Qt5Gui)
+BuildRequires:	wxqt3.4-devel
+BuildRequires:	pkgconfig(Qt6Core)
+BuildRequires:	pkgconfig(Qt6Widgets)
+BuildRequires:	pkgconfig(Qt6Gui)
+BuildRequires:	pkgconfig(Qt6OpenGL)
+BuildRequires:	pkgconfig(Qt6OpenGLWidgets)
+BuildRequires:	pkgconfig(Qt6Test)
+BuildRequires:	pkgconfig(Qt6PrintSupport)
 BuildRequires:	pkgconfig(x11)
 BuildRequires:	pkgconfig(readline)
 Provides:	bossac = %{EVRD}
@@ -32,10 +36,10 @@ Graphical frontend for the BOSSA Atmel SAM (e.g. Arduino) flash tool
 
 %prep
 %autosetup -p1 -n BOSSA-nrf
-sed -i -e 's,wx-config,wx-config-3.2,g' Makefile
+sed -i -e 's,wx-config,wx-config-3.4,g' Makefile
 
 %build
-%make_build WXVERSION=3.2 VERSION=%{version}-%{release}
+%make_build WXVERSION=3.4 VERSION=%{version}-%{release}
 
 %install
 mkdir -p %{buildroot}%{_bindir}
